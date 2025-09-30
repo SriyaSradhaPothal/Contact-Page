@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form - Test Cases</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-section {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        .test-case {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .test-case h4 {
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        .test-input {
+            background: #e9ecef;
+            border: 1px solid #ced4da;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 5px 0;
+        }
+        .expected-result {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Form - Test Cases</h1>
+        <p>Use the form below to test various validation scenarios:</p>
+        
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <div class="error-message" id="nameError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address">
+                <div class="error-message" id="emailError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" placeholder="Enter your message"></textarea>
+                <div class="error-message" id="messageError"></div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+        
+        <div class="success-message" id="successMessage"></div>
+        
+        <div class="test-section">
+            <h3>🧪 Test Cases to Try</h3>
+            
+            <div class="test-case">
+                <h4>1. Empty Inputs Test</h4>
+                <div class="test-input">Leave all fields empty and click Submit</div>
+                <div class="expected-result">Expected: All fields show "required" errors</div>
+            </div>
+            
+            <div class="test-case">
+                <h4>2. Name Validation Tests</h4>
+                <div class="test-input">Name: "A" (too short)</div>
+                <div class="expected-result">Expected: "Name must be at least 2 characters long"</div>
+                
+                <div class="test-input">Name: "Sriya123" (contains numbers)</div>
+                <div class="expected-result">Expected: "Name can only contain letters and spaces"</div>
+                
+                <div class="test-input">Name: "Sriya@Doe" (contains special chars)</div>
+                <div class="expected-result">Expected: "Name can only contain letters and spaces"</div>
+                
+                <div class="test-input">Name: "Sriya Pothal" (valid)</div>
+                <div class="expected-result">Expected: No error, green border</div>
+            </div>
+            
+            <div class="test-case">
+                <h4>3. Email Validation Tests</h4>
+                <div class="test-input">Email: "invalid-email" (no @)</div>
+                <div class="expected-result">Expected: "Please enter a valid email address"</div>
+                
+                <div class="test-input">Email: "user@domain" (no TLD)</div>
+                <div class="expected-result">Expected: "Email must have a valid domain"</div>
+                
+                <div class="test-input">Email: "user@@domain.com" (double @)</div>
+                <div class="expected-result">Expected: "Email cannot contain multiple @ symbols"</div>
+                
+                <div class="test-input">Email: "user..name@domain.com" (consecutive dots)</div>
+                <div class="expected-result">Expected: "Email cannot contain consecutive dots"</div>
+                
+                <div class="test-input">Email: "user name@domain.com" (contains space)</div>
+                <div class="expected-result">Expected: "Email cannot contain spaces"</div>
+                
+                <div class="test-input">Email: "user@domain.com" (valid)</div>
+                <div class="expected-result">Expected: No error, green border</div>
+            </div>
+            
+            <div class="test-case">
+                <h4>4. Message Validation Tests</h4>
+                <div class="test-input">Message: "Hi" (too short)</div>
+                <div class="expected-result">Expected: "Message must be at least 10 characters long"</div>
+                
+                <div class="test-input">Message: "A".repeat(1001) (too long)</div>
+                <div class="expected-result">Expected: "Message must be less than 1000 characters"</div>
+                
+                <div class="test-input">Message: "Hello, this is a valid message with enough content."</div>
+                <div class="expected-result">Expected: No error, green border</div>
+            </div>
+            
+            <div class="test-case">
+                <h4>5. Real-time Validation</h4>
+                <div class="test-input">Type in any field and click outside (blur event)</div>
+                <div class="expected-result">Expected: Validation runs immediately</div>
+                
+                <div class="test-input">Start typing after seeing an error</div>
+                <div class="expected-result">Expected: Error disappears as you type</div>
+            </div>
+            
+            <div class="test-case">
+                <h4>6. Successful Submission</h4>
+                <div class="test-input">Fill all fields with valid data and submit</div>
+                <div class="expected-result">Expected: Success message appears, form resets after 2 seconds</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔍 Features Implemented</h3>
+            <ul>
+                <li>✅ HTML form with Name, Email, Message, and Submit fields</li>
+                <li>✅ CSS styling for modern, responsive design</li>
+                <li>✅ JavaScript validation for non-empty inputs</li>
+                <li>✅ Regex-based email validation with edge case handling</li>
+                <li>✅ Error messages displayed below each input</li>
+                <li>✅ Form submission prevention when validation fails</li>
+                <li>✅ Success message on valid submission</li>
+                <li>✅ Real-time validation on blur events</li>
+                <li>✅ Visual feedback with color-coded borders</li>
+                <li>✅ Responsive design for mobile devices</li>
+                <li>✅ Special character validation</li>
+                <li>✅ Length validation for all fields</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

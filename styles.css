@@ -1,0 +1,177 @@
+/* reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgb(242, 186, 106), rgb(240, 165, 58));
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container{
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px black;
+    padding: 40px;
+    margin: 50px;
+}
+
+h1{
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+p{
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+}
+
+label{
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+input, textarea {
+    padding: 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+input:focus, textarea:focus{
+    outline: none;
+    border-color: rgb(238, 174, 91);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgb(237, 161, 63);
+}
+
+textarea{
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn{
+    background: linear-gradient(135deg, rgb(242, 186, 106), rgb(240, 165, 58));
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgb(237, 161, 63);
+}
+
+.submit-btn:active{
+    transform: translateY(0);
+}
+
+.error-message{
+    color: rgb(235, 54, 54);
+    font-size: 14px;
+    margin-top: 5px;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.error-message.show{
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake{
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.success-message{
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 20px;
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+.success-message.show{
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* input validation states */
+input.error, textarea.error{
+    border-color: #e74c3c;
+    background-color: #fdf2f2;
+}
+
+input.valid, textarea.valid{
+    border-color: #2ecc71;
+    background: #f0f9f0;
+}
+
+/* responsive design */
+@media (max-width: 768px) {
+    .container{
+        margin: 20px;
+        padding: 30px 20px;
+    }
+
+    h1{
+        font-size: 2rem;
+    }
+
+    input, textarea{
+        padding: 12px;
+    }
+
+    .submit-btn{
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+}
